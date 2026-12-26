@@ -1,4 +1,5 @@
-import {useMemo,useState} from 'react';
+import {useMemo,useState,lazy,Suspense} from 'react';
+const LandmarkViewer=lazy(()=>import('./landmark-viewer'));
 import type {Dispatch,SetStateAction} from 'react';
 import {SYSTEMS,type Atlas,type Part,type SceneState,type SystemId} from './anatomy';
 import {BDC,NOTES,PLATES,PLATE_IMAGES,platePage,fieldsFor,noteFor,relatedParts,type Question} from './study-data';
@@ -36,7 +37,7 @@ export default function StudyTools({atlas,state,setState,selected,onClose,onFocu
  const chosenPlate=PLATES.find(p=>p.file===plate)!;
  return <aside className="study-panel glass" aria-label="Study tools">
   <header><div><div className="study-kicker">FORMA · STUDY LAB</div><h2>Study tools</h2></div><button className="study-close" aria-label="Close study tools" onClick={onClose}>×</button></header>
-  <nav className="study-tabs" aria-label="Study modes">{['Study','Sections','Dissect','Quiz','Plates','Audit'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
+  <nav className="study-tabs" aria-label="Study modes">{['Study','Landmarks','Sections','Dissect','Quiz','Plates','Audit'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
   <div className="study-content">
   {tab==='Study'&&<>
    <h3>Regional study sheets</h3><label>Region <select value={region} onChange={e=>setRegion(e.target.value)}>{regions.map(r=><option key={r}>{r}</option>)}</select></label>
@@ -50,6 +51,7 @@ export default function StudyTools({atlas,state,setState,selected,onClose,onFocu
    {(state.pins??[]).map(p=><div className="study-pin-row" key={p.id}><button onClick={()=>{onFocus([p.partId]);onClose()}}>{p.name}</button><button onClick={()=>set({pins:(state.pins??[]).filter(x=>x.id!==p.id)})} aria-label={'Delete '+p.name}>Delete</button></div>)}
    <p className="study-muted">Annotations are stored on this device only.</p>
   </>}
+  {tab==='Landmarks'&&<Suspense fallback={<p>Loading source landmark atlas…</p>}><LandmarkViewer/></Suspense>}
   {tab==='Sections'&&<>
    <h3>Cross-sectional planes</h3><p className="study-muted">Clip the actual source mesh surfaces. The atlas has no CT or MRI voxels; these are open surface cuts, not histology.</p>
    <div className="study-inline">{([{axis:'y',name:'Transverse'},{axis:'x',name:'Sagittal'},{axis:'z',name:'Coronal'}] as const).map(p=><button aria-pressed={section?.axis===p.axis} key={p.axis} onClick={()=>set({section:{axis:p.axis,fraction:.5,flip:false},explode:0,rotate:false})}>{p.name}</button>)}</div>
