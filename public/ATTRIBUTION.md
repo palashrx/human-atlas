@@ -27,3 +27,10 @@ Earlier repository revisions included female reference anatomy: Kristen Browne a
 Adaptations: translated native meter/Y-up coordinates onto the stage, coincident vertices welded and source normals averaged, geometry simplified with a 0.2% per-structure relative error bound, and normals quantized. Colors and display systems are curated for this interface. All 888 source meshes are represented, with 1,073 source nodes available as selectable individual or compound concepts.
 
 This is a reference assembly with whole-body surface and selected organs, including female reproductive anatomy. Its skeleton and muscle coverage is partial. It is not a complete model of every human structure or a single-person scan. Eight placenta/umbilical structures are classified under Pregnancy reference and hidden by default.
+
+## Study tools
+
+- Supplemental anatomical explanations: original summaries informed by OpenStax, *Anatomy and Physiology 2e* (CC BY 4.0), indicated individually on study sheets. https://openstax.org/details/books/anatomy-and-physiology-2e
+- Historical illustrations: Henry Gray, *Anatomy of the Human Body*, 20th US edition, 1918; public-domain plates via Wikimedia Commons. The plate gallery links to each original file page and credits the source.
+- BD Chaurasia, 10th edition: no page images were provided for this update. No BDC page reference or verification is asserted.
+- Surface pins are user-created annotations on real mesh geometry; their anatomical identity is not verified. Muscle relationships link source-matched bones, not spatial attachment footprints. Sections clip surface geometry only, not medical images.
