@@ -2,10 +2,24 @@ import type {Atlas,Part,SystemId} from './anatomy';
 
 export const BDC = 'Unverified against BD Chaurasia, 10th edition — page not supplied.';
 const book = 'https://openstax.org/books/anatomy-and-physiology-2e/pages/';
+const skull=book+'7-2-the-skull',cns=book+'13-2-the-central-nervous-system';
 const upper=book+'8-2-bones-of-the-upper-limb',lower=book+'8-4-bones-of-the-lower-limb',
   pectoral=book+'8-1-the-pectoral-girdle',upperM=book+'11-5-muscles-of-the-pectoral-girdle-and-upper-limbs',lowerM=book+'11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs';
 export type Note={name:string;region:string;system:SystemId;landmarks?:string[];origin?:string;insertion?:string;action?:string;related?:string[];fields?:Record<string,string>;source:string};
 export const NOTES:Note[]=[
+ {name:'frontal bone',system:'skeletal',region:'Head and neck',landmarks:['Supraorbital margin','Supraorbital foramen or notch','Glabella','Orbital plate'],fields:{'Features':'Forms the forehead and the superior portions of the eye sockets.'},source:skull},
+ {name:'parietal bone',system:'skeletal',region:'Head and neck',landmarks:['Sagittal border','Coronal border','Lambdoid border'],fields:{'Features':'Paired bones contributing to the roof and sides of the skull.'},source:skull},
+ {name:'occipital bone',system:'skeletal',region:'Head and neck',landmarks:['Foramen magnum','Occipital condyles','External occipital protuberance'],fields:{'Features':'Forms the back of the skull and part of the cranial base.'},source:skull},
+ {name:'mandible',system:'skeletal',region:'Head and neck',landmarks:['Body','Ramus','Angle','Condylar process','Coronoid process','Mental foramen','Mandibular foramen'],fields:{'Features':'Lower jaw; its paired condylar processes articulate at the temporomandibular joints.'},source:skull},
+ {name:'stomach',system:'digestive',region:'Abdomen and pelvis',fields:{'Position':'Upper abdomen, between the esophagus and duodenum.','Function':'Stores food and mechanically mixes it with gastric secretions.'},source:book+'23-4-the-stomach'},
+ {name:'pancreas',system:'digestive',region:'Abdomen and pelvis',fields:{'Function':'Digestive enzymes and bicarbonate enter the duodenum through pancreatic ducts; endocrine cells release hormones into blood.'},source:book+'23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder'},
+ {name:'kidney',system:'urinary',region:'Abdomen and pelvis',fields:{'Position':'Retroperitoneal, on either side of the vertebral column.','Relations':'Right kidney usually lies slightly lower than the left because of the liver.','Blood supply':'Renal artery and renal vein enter or leave at the hilum.'},source:book+'25-3-gross-anatomy-of-the-kidney'},
+ {name:'cerebellum',system:'nervous',region:'Brain and neuroanatomy',fields:{'Position':'Posterior to the brainstem.','Function':'Coordinates movements by comparing motor signals and sensory feedback.'},source:cns},
+ {name:'midbrain',system:'nervous',region:'Brain and neuroanatomy',fields:{'Position':'Upper part of the brainstem, between the diencephalon and pons.'},source:cns},
+ {name:'pons',system:'nervous',region:'Brain and neuroanatomy',fields:{'Position':'Brainstem segment between the midbrain and medulla; anterior to the cerebellum.'},source:cns},
+ {name:'medulla oblongata',system:'nervous',region:'Brain and neuroanatomy',fields:{'Position':'Inferior portion of the brainstem, continuous with the spinal cord.'},source:cns},
+ {name:'thalamus',system:'nervous',region:'Brain and neuroanatomy',fields:{'Position':'Paired portion of the diencephalon.','Function':'Relays many signals to the cerebral cortex.'},source:cns},
+
  {name:'clavicle',system:'skeletal',region:'Upper limb',landmarks:['Sternal end','Acromial end','Conoid tubercle','Trapezoid line'],fields:{'Side determination':'Medial end is bulky; lateral end is flattened. The conoid tubercle lies inferiorly near the lateral end.'},source:pectoral},
  {name:'scapula',system:'skeletal',region:'Upper limb',landmarks:['Spine','Acromion','Coracoid process','Glenoid cavity','Supraspinous fossa','Infraspinous fossa','Subscapular fossa','Medial border','Lateral border','Inferior angle'],fields:{'Side determination':'The glenoid cavity faces laterally; the spine is posterior and the inferior angle points down.'},source:pectoral},
  {name:'humerus',system:'skeletal',region:'Upper limb',landmarks:['Head','Anatomical neck','Surgical neck','Greater tubercle','Lesser tubercle','Intertubercular groove','Deltoid tuberosity','Capitulum','Trochlea','Medial epicondyle','Lateral epicondyle','Olecranon fossa','Coronoid fossa','Radial fossa'],fields:{'Side determination':'The head faces medially; the olecranon fossa is posterior.'},source:upper},
@@ -25,7 +39,7 @@ export const NOTES:Note[]=[
  {name:'soleus',system:'muscular',region:'Lower limb',origin:'Posterior tibia and fibula.',insertion:'Calcaneus via calcaneal tendon.',action:'Plantar flexion.',related:['tibia','fibula','calcaneus'],source:lowerM},
  {name:'gluteus maximus',system:'muscular',region:'Lower limb',origin:'Posterior ilium, sacrum and coccyx.',insertion:'Iliotibial tract and gluteal tuberosity of femur.',action:'Hip extension and lateral rotation.',related:['femur','sacrum','hip bone'],source:lowerM},
 ];
-export function noteFor(p:Part|undefined){return p&&NOTES.find(n=>n.system===p.system&&new RegExp('(?:^| )'+n.name+'(?:$| )','i').test(p.name));}
+export function noteFor(p:Part|undefined){return p&&NOTES.find(n=>n.system===p.system&&((n.system==='muscular'&&new RegExp('(?:^| )'+n.name+'(?:$| )','i').test(p.name))||(n.system!=='muscular'&&p.name.toLowerCase().replace(/^(left|right) /,'')===n.name)));}
 export function relatedParts(atlas:Atlas,p:Part,n:Note){
  const side=p.name.match(/\b(left|right)\b/i)?.[1]?.toLowerCase();
  return (n.related??[]).flatMap(name=>atlas.parts.filter(x=>x.system==='skeletal'&&x.name.toLowerCase().replace(/^(left|right) /,'')===name&&(!side||! /\b(left|right)\b/i.test(x.name)||x.name.toLowerCase().includes(side))).map(x=>x.id));

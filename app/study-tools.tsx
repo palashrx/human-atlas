@@ -15,7 +15,7 @@ export function StudySheet({part,atlas,onFocus,onMark}: {part:Part;atlas:Atlas;o
  const related=n?relatedParts(atlas,part,n):[];
  return <div className="study-sheet">
   <p className="verification-label">{BDC}</p>
-  <dl>{fieldsFor(part.system).map(field=><div key={field}><dt>{field}</dt><dd>{f[field]??'Unverified — no source page reviewed.'}</dd></div>)}</dl>
+  <dl>{[...new Set([...(n?.region==='Brain and neuroanatomy'?['Position','Relations','Blood supply','Function','Clinical anatomy']:fieldsFor(part.system)),...Object.keys(f)])].map(field=><div key={field}><dt>{field}</dt><dd>{f[field]??'Unverified — no source page reviewed.'}</dd></div>)}</dl>
   {n?.landmarks&&<div className="landmark-list"><h4>Landmark names · place your own pin</h4>{n.landmarks.map(name=><button key={name} onClick={()=>onMark(name)}>{name} <span>＋</span></button>)}<p className="study-muted">Source geometry does not supply separate landmark coordinates. Pin locations you identify; they remain unverified.</p></div>}
   {!!related.length&&<><button className="study-primary" onClick={()=>onFocus([part.id,...related])}>Show muscle + attachment bones</button><p className="study-muted">Bone-level mapping, not exact attachment footprints. Source-matched bones: {related.map(id=>atlas.parts.find(p=>p.id===id)?.name).join(', ')}.</p></>}
   {n&&<a href={n.source} target="_blank" rel="noreferrer">Supplemental reference · OpenStax A&P 2e ↗</a>}

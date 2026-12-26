@@ -34,3 +34,5 @@ This is a reference assembly with whole-body surface and selected organs, includ
 - Historical illustrations: Henry Gray, *Anatomy of the Human Body*, 20th US edition, 1918; public-domain plates via Wikimedia Commons. The plate gallery links to each original file page and credits the source.
 - BD Chaurasia, 10th edition: no page images were provided for this update. No BDC page reference or verification is asserted.
 - Surface pins are user-created annotations on real mesh geometry; their anatomical identity is not verified. Muscle relationships link source-matched bones, not spatial attachment footprints. Sections clip surface geometry only, not medical images.
+
+Display-group audit: obvious inherited category mistakes for tibialis anterior/posterior, cartilage, iliotibial tract and oral dental/gingival labels are corrected at load time. Original labels, identifiers and geometry are retained. The full group assignment still requires anatomical review.
