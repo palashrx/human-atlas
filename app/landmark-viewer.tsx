@@ -6,6 +6,17 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 type Marker={name:string;point:number[];normal:number[];surfaceErrorMm:number};
 type Bone={name:string;file:string;source:string;points:Marker[]};
+const ATTACHMENT_REFERENCE:Record<string,string>={
+ 'Supraglenoid tubercle':'Biceps brachii (long head) — origin.',
+ 'Coracoid process':'Biceps brachii (short head) and coracobrachialis — origins.',
+ 'Radial tuberosity':'Biceps brachii — insertion.',
+ 'Infraglenoid tubercle':'Triceps brachii (long head) — origin.',
+ 'Olecranon':'Triceps brachii — insertion.',
+ 'Acromion':'Deltoid (acromial fibers) — origin.',
+ 'Spine of scapula':'Deltoid (posterior fibers) — origin.',
+ 'Ulnar tuberosity':'Brachialis — insertion region.',
+ 'Coronoid process of ulna':'Brachialis — insertion region.',
+};
 export default function LandmarkViewer(){
  const [bones,setBones]=useState<Bone[]>([]),[boneIndex,setBoneIndex]=useState(0),[markerIndex,setMarkerIndex]=useState(0),[message,setMessage]=useState('Loading landmark catalogue…');
  const host=useRef<HTMLDivElement>(null),markerRef=useRef(0),setView=useRef<()=>void>(()=>{});
@@ -34,7 +45,7 @@ export default function LandmarkViewer(){
   <h3>Source landmark atlas</h3><p className="study-muted">45 source pointers across four right upper-limb bones, independently checked against their Z-Anatomy bone surfaces. BDC text verification is still pending.</p>
   <label>Bone<select value={boneIndex} onChange={e=>{setBoneIndex(Number(e.target.value));setMarkerIndex(0)}}>{bones.map((b,i)=><option value={i} key={b.file}>{b.name} ({b.points.length})</option>)}</select></label>
   <div ref={host} className="landmark-model">{message&&<div role="status" className="landmark-message">{message}</div>}</div>
-  {marker&&<div className="landmark-info"><strong>{marker.name}</strong><p>Source-pointer surface deviation: {marker.surfaceErrorMm.toFixed(2)} mm · BDC: Unverified</p></div>}
+  {marker&&<div className="landmark-info"><strong>{marker.name}</strong><p>Source-pointer surface deviation: {marker.surfaceErrorMm.toFixed(2)} mm · BDC: Unverified</p>{ATTACHMENT_REFERENCE[marker.name]&&<div className="landmark-attachment-note"><strong>Attachment relationship</strong><p>{ATTACHMENT_REFERENCE[marker.name]}</p><p>Named landmark relationship, not the complete muscle attachment footprint.</p><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs" target="_blank" rel="noreferrer">Supplemental OpenStax reference ↗</a></div>}</div>}
   <div className="landmark-selector">{bone?.points.map((p,i)=><button aria-pressed={markerIndex===i} key={p.name} onClick={()=>setMarkerIndex(i)}>{p.name}</button>)}</div>
   <p className="study-muted">These meshes are a separate source reference; pointers must not be transferred to the BodyParts3D coordinate system. Dot size is for annotation only.</p>
   <a href="https://www.z-anatomy.com/" target="_blank" rel="noreferrer">Z-Anatomy · Kousaku Okubo, Gauthier Kervyn ↗</a><br/><a href="/landmarks/Z-ANATOMY-LICENSE.txt" target="_blank" rel="noreferrer">Source license CC BY-SA 4.0 (2026 export) ↗</a><br/><a href="https://github.com/palashrx/human-atlas" target="_blank" rel="noreferrer">Adapted model and viewer source code ↗</a>

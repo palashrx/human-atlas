@@ -42,7 +42,7 @@ export function normalizeDisplaySystems(atlas:Atlas):Atlas {
  return {...atlas,parts:atlas.parts.map(p=>{
    if(p.system!=='skeletal')return p;
    const name=p.name.toLowerCase();
-   const system:SystemId=/^(left |right )?tibialis (anterior|posterior)$/.test(name)?'muscular':/(?:^| )cartilage$|(?:^| )iliotibial tract$/.test(name)?'connective':/^gingiva of | secondary (?:molar|premolar|incisor|canine) tooth$/.test(name)?'digestive':p.system;
+   const system:SystemId=/^(left |right )?(tibialis (anterior|posterior)|subscapularis|levator scapulae)$/.test(name)?'muscular':/(?:^| )cartilage$|(?:^| )iliotibial tract$|^intervertebral disk(?: |$)/.test(name)?'connective':/^gingiva of | secondary (?:molar|premolar|incisor|canine) tooth$/.test(name)?'digestive':p.system;
    return system===p.system?p:{...p,system};
  })};
 }
